@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Фиктивная база — демо</title>
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --accent:#2b6b2b;
+      --muted:#6b7280;
+      --table-head:#eef2ee;
+      --danger:#b02a2a;
+      font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#f3f6f3 0%, var(--bg) 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+    }
+    .container{
+      max-width:980px;
+      margin:0 auto;
+    }
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .crest{
+      width:88px;
+      height:88px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fffefc,#f0fbf0);
+      box-shadow:0 6px 18px rgba(17,24,39,.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px;
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .disclaimer{
+      margin-top:12px;
+      padding:10px 12px;
+      background:#fff6f6;
+      border-left:4px solid var(--danger);
+      color:#3b0a0a;
+      border-radius:8px;
+      font-size:13px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow:0 6px 20px rgba(12,18,28,.04);
+      margin-top:16px;
+    }
+
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+    }
+    .search{
+      flex:1;
+    }
+    input[type="search"]{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #e6e9ec;
+      border-radius:8px;
+      font-size:14px;
+      outline:none;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:6px;
+      font-size:14px;
+    }
+    thead th{
+      text-align:left;
+      padding:10px 12px;
+      background:var(--table-head);
+      border-bottom:1px solid #e7ebe7;
+      font-weight:600;
+      cursor:pointer;
+      user-select:none;
+    }
+    tbody td{
+      padding:12px;
+      border-bottom:1px dashed rgba(12,18,28,.04);
+      vertical-align:middle;
+    }
+    .username{
+      font-family:monospace;
+      color:#0b5;
+      background:#f2fff7;
+      padding:6px 8px;
+      border-radius:6px;
+      display:inline-block;
+    }
+    .tag{
+      display:inline-block;
+      font-size:12px;
+      color:var(--muted);
+      padding:4px 8px;
+      border-radius:999px;
+      background:#fbfefb;
+      margin-left:8px;
+    }
+    .meta{
+      font-size:12px;color:var(--muted);
+    }
+    .footer{
+      margin-top:14px;
+      font-size:13px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    /* decorative herb on the right */
+    .side{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .sprig{
+      width:86px;height:86px;
+      background:linear-gradient(180deg,#fff,#fbfffa);
+      border-radius:12px;
+      padding:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 6px 18px rgba(27,41,27,.04);
+    }
+
+    @media (max-width:640px){
+      header{flex-direction:column;align-items:flex-start}
+      .side{margin-left:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="crest" aria-hidden="true">
+        <!-- Стилизованный "герб" — чисто декоративный -->
+        <svg width="68" height="68" viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#dbead8"/>
+              <stop offset="1" stop-color="#c6e7c0"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="6" width="60" height="48" rx="9" fill="url(#g1)"/>
+          <path d="M34 18c6 8 6 18 0 26-6-8-6-18 0-26z" fill="#2b6b2b"/>
+          <circle cx="34" cy="38" r="3" fill="#e6f7e6"/>
+        </svg>
+      </div>
+
+      <div>
+        <h1>Фиктивная база — «В розыске» (демонстрация)</h1>
+        <p class="lead">Только демонстрационный макет интерфейса. Ни одно имя или юзернейм не является реальным.</p>
+        <div class="disclaimer">
+          ВАЖНО: Максим Пилипець сканер,воркер обманул на 120.000рублей пока што неизвестен иноагент.
+        </div>
+      </div>
+
+      <div class="side" style="margin-left:12px">
+        <div class="sprig" aria-hidden="true">
+          <!-- Стилизованная веточка брусники/зубровки -->
+          <svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g transform="translate(6,6)" fill="none" stroke="#2b6b2b" stroke-width="2" stroke-linecap="round">
+              <path d="M3 34 C12 12, 28 12, 36 4" />
+              <path d="M10 30 C18 14, 30 16, 36 10" />
+              <circle cx="40" cy="6" r="3" fill="#d14b4b" stroke="none"/>
+              <circle cx="28" cy="18" r="3" fill="#d14b4b" stroke="none"/>
+              <circle cx="16" cy="26" r="3" fill="#d14b4b" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="card" role="region" aria-label="Фиктивная база данных">
+      <div class="controls">
+        <div class="search">
+          <input id="q" type="search" placeholder="Поиск по имени или юзернейму (demo only)" />
+        </div>
+        <div>
+          <button onclick="shuffleList()" style="padding:8px 12px;border-radius:8px;border:1px solid #e6e9ec;background:#fff;cursor:pointer;">
+            Перемешать
+          </button>
+        </div>
+        <div style="margin-left:auto;color:var(--muted);font-size:13px;">
+          Демо — 10 записей
+        </div>
+      </div>
+
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th onclick="sortBy('name')">Имя ▾</th>
+            <th onclick="sortBy('username')">Telegram (юзернейм)</th>
+            <th onclick="sortBy('role')">Роль</th>
+            <th>Примечание</th>
+          </tr>
+        </thead>
+        <tbody id="body">
+          <!-- JS заполнит таблицу -->
+        </tbody>
+      </table>
+
+      <div class="footer">
+        <div class="meta">Источник: вымышленные данные для демонстрации интерфейса.</div>
+        <div class="meta">Стиль: лёгкий белорусский мотив (декоративно).</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Вымышленные белорусскоподобные имена (Cyrillic)
+    const names = [
+      "Андрэй Кавальчук",
+      "Ірына Міцкевіч",
+      "Максім Сідарэвіч",
+      "Тацяна Раманава",
+      "Уладзімір Бараўскі",
+      "Наталля Ярмоліч",
+      "Ягор Лапіцкі",
+      "Вольга Круцік",
+      "Дзмітрый Хоміч",
+      "Максим Пилипець"
+    ];
+
+    // Вымышленные роли/описания (демо)
+    const roles = [
+      "Аналітык",
+      "Узроўень: хакер-скрипт",
+      "Тэхнічная падтрымка",
+      "Аплікацыйны інжынер",
+      "Сеткі",
+      "Фронтэнд-распрацоўнік",
+      "Бэкэнд-распрацоўнік",
+      "Аналізатар",
+      "Дэбагер",
+      "скамер,воркер"
+    ];
+
+    // Сформировать вымышленные юзернеймы явно не похожие на реальные
+    function fakeUsername(i){
+      // формат: @demo_tg_### или @tg_demo_<случайное>
+      return `@demo_tg_${String(i+1).padStart(3,'0')}`;
+    }
+
+    // Создаём записи
+    let records = names.map((n,i) => ({
+      id: i+1,
+      name: n,
+      username: fakeUsername(i),
+      role: roles[i % roles.length],
+      note: (i%2===0) ? "Тестовая запись" : "Вымышленный профиль"
+    }));
+
+    const tbody = document.getElementById('body');
+    function render(list){
+      tbody.innerHTML = '';
+      for (const r of list){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.name}</td>
+          <td><span class="username">${r.username}</span></td>
+          <td>${r.role}<span class="tag">demo</span></td>
+          <td>${r.note}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    // Инициализация
+    render(records);
+
+    // Поиск (клиентский)
+    document.getElementById('q').addEventListener('input', ev => {
+      const q = ev.target.value.trim().toLowerCase();
+      if (!q) return render(records);
+      const filtered = records.filter(r =>
+        r.name.toLowerCase().includes(q) ||
+        r.username.toLowerCase().includes(q)
+      );
+      render(filtered);
+    });
+
+    // Сортировка (по name/username/role)
+    let sortDir = {name: true}; // true => asc
+    function sortBy(key){
+      sortDir[key] = !sortDir[key];
+      records.sort((a,b)=>{
+        const A = (a[key] || '').toString().toLowerCase();
+        const B = (b[key] || '').toString().toLowerCase();
+        if (A < B) return sortDir[key] ? -1 : 1;
+        if (A > B) return sortDir[key] ? 1 : -1;
+        return 0;
+      });
+      render(records);
+    }
+
+    // Перемешать список
+    function shuffleList(){
+      for (let i = records.length -1; i>0; i--){
+        const j = Math.floor(Math.random()* (i+1));
+        [records[i], records[j]] = [records[j], records[i]];
+      }
+      render(records);
+    }
+
+    // Примечание безопасности (видно пользователю)
+    // --- nothing else ---
+  </script>
+</body>
+</html>
